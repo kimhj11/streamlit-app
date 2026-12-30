@@ -1,3 +1,3 @@
-streamlit
+streamlit>=1.44
 python-pptx
 Pillow

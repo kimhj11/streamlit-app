@@ -1,0 +1,33 @@
+[client]
+# 개발용 Deploy 버튼을 숨긴다.
+toolbarMode = "viewer"
+
+[server]
+enableStaticServing = true
+
+[theme]
+base = "light"
+primaryColor = "#0053F1"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F5FA"
+textColor = "#12161C"
+linkColor = "#0053F1"
+borderColor = "#DDE3EC"
+baseRadius = "8px"
+font = "Paperlogy, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif"
+
+# Paperlogy: SIL Open Font License 1.1 (https://scripts.sil.org/OFL)
+[[theme.fontFaces]]
+family = "Paperlogy"
+url = "app/static/Paperlogy-4Regular.woff"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Paperlogy"
+url = "app/static/Paperlogy-6SemiBold.woff"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Paperlogy"
+url = "app/static/Paperlogy-8ExtraBold.woff"
+weight = 800

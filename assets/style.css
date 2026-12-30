@@ -1,0 +1,123 @@
+:root {
+  --blue: #0053F1;
+  --blue-soft: #E3EDFF;
+  --ink: #12161C;
+  --muted: #586273;
+  --line: #DDE3EC;
+}
+
+/* Streamlit 기본 여백과 상단 바 */
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"] {
+  max-width: 1120px;
+  padding: 0 32px 64px;
+}
+[data-testid="stMain"] h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; padding: 32px 0 8px; }
+[data-testid="stMain"] strong { font-weight: 600; }
+
+/* 로고 */
+.site-head { display: flex; align-items: center; height: 64px; }
+.site-head img { height: 16px; width: auto; display: block; }
+
+/* 첫 화면: 블록 폭은 그대로 두고 배경만 화면 끝까지 채운다 */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px 48px;
+  padding: 32px 0 36px;
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 0 0 100vmax var(--blue);
+  clip-path: inset(0 -100vmax);
+}
+.hero h1 {
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font-size: clamp(32px, 4.6vw, 50px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.hero > div:first-child { align-self: end; }
+.hero p { margin: 12px 0 0; font-size: 18px; line-height: 1.6; word-break: keep-all; }
+.hero ul { grid-column: 1; align-self: start; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hero li { margin: 0; padding: 10px 18px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; }
+
+/* 실제 프롬프터 양식(검은 바탕, 흰 글자, 파란 기준선)을 줄인 모습 */
+.stage { position: relative; grid-column: 2; grid-row: 1 / span 2; }
+.prompter { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; background: #000; padding: 20px; }
+.prompter span { display: block; font-size: 23px; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+.prompter::after { content: ""; position: absolute; left: 0; right: 0; top: 70%; height: 2px; background: #4C9AFF; }
+
+/* 비버샘: 바깥 상자는 등장, 안쪽 그림은 평소 움직임과 마우스 반응을 맡는다 */
+.beaver { position: absolute; right: -20px; bottom: -28px; width: 132px; }
+.beaver img, .waiting img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; }
+.waiting { display: flex; align-items: center; gap: 20px; padding: 24px 0; }
+.waiting img { width: 80px; }
+.waiting p { margin: 0; font-size: 18px; font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .beaver { animation: beaver-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+  .beaver img { animation: beaver-breathe 3.6s ease-in-out infinite; }
+  .beaver:hover img { animation: beaver-hop 640ms ease-in-out infinite; }
+  .waiting img { animation: beaver-hop 800ms ease-in-out infinite; }
+  .prompter span { animation: line-in 500ms ease-out both; }
+  .prompter span:nth-child(1) { animation-delay: 700ms; }
+  .prompter span:nth-child(2) { animation-delay: 1400ms; }
+  .prompter span:nth-child(3) { animation-delay: 2100ms; }
+}
+@keyframes beaver-in { from { opacity: 0; transform: translateY(60px); } }
+@keyframes beaver-breathe { 50% { transform: scale(1.015, 0.98); } }
+@keyframes beaver-hop {
+  0%, 100% { transform: scale(1.04, 0.95); }
+  45% { transform: translateY(-14px) scale(0.98, 1.03); }
+}
+@keyframes line-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* 탭 */
+[data-testid="stTabs"] { margin-top: 24px; }
+[data-testid="stTabs"] [data-baseweb="tab-list"] { gap: 28px; }
+[data-testid="stTabs"] button[role="tab"] { height: 56px; color: var(--muted); }
+[data-testid="stTabs"] button[role="tab"] p { font-size: 18px; font-weight: 600; }
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"] { color: var(--ink); }
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background: var(--ink); height: 3px; }
+
+/* 버튼 */
+.stButton button, .stDownloadButton button { min-height: 48px; padding: 0 22px; border: 0; }
+.stButton button p, .stDownloadButton button p { font-weight: 600; }
+button[data-testid="stBaseButton-secondary"] { background: var(--blue-soft); color: var(--blue); border: 0; }
+button[data-testid="stBaseButton-secondary"]:hover { background: #CFE0FF; color: #003FBA; }
+button[data-testid="stBaseButton-primary"]:hover { background: #003FBA; }
+.stButton button:focus-visible, .stDownloadButton button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* 검토 결과 */
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; margin: 0; padding: 0; border-top: 2px solid var(--ink); list-style: none; }
+.results li { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 600; }
+.badge { flex: none; display: inline-block; min-width: 76px; padding: 4px 12px; border-radius: 999px; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.badge.ok { background: var(--blue-soft); color: #0046CC; }
+.badge.warn { background: var(--ink); color: #fff; }
+.badge.missing { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.badge.info { background: #EEF1F6; color: var(--muted); }
+.finding { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 6px 0; font-size: 16px; line-height: 1.6; }
+.finding span:last-child { padding-top: 1px; word-break: keep-all; overflow-wrap: anywhere; }
+[data-testid="stExpander"] summary p { font-size: 16px; font-weight: 600; }
+
+.site-foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.site-foot a { color: var(--blue); }
+
+@media (max-width: 760px) {
+  [data-testid="stMainBlockContainer"] { padding: 0 20px 48px; }
+  .site-head { height: 52px; }
+  .site-head img { height: 14px; }
+  .hero { position: relative; grid-template-columns: minmax(0, 1fr); padding: 28px 0 24px; }
+  .stage { position: absolute; grid-area: auto; top: 24px; right: 0; width: 76px; height: 84px; }
+  .beaver { right: 0; bottom: 0; width: 76px; }
+  .hero p { font-size: 16px; }
+  .hero li { padding: 8px 14px; font-size: 14px; }
+  .prompter { display: none; }
+  [data-testid="stTabs"] [data-baseweb="tab-list"] { gap: 20px; }
+  [data-testid="stTabs"] button[role="tab"] p { font-size: 16px; }
+  .results { grid-template-columns: minmax(0, 1fr); }
+}
