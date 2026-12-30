@@ -42,7 +42,7 @@
 }
 .hero > div:first-child { align-self: end; }
 .hero p { margin: 12px 0 0; font-size: 18px; line-height: 1.6; word-break: keep-all; }
-.hero ul { grid-column: 1; align-self: start; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hero ul { grid-column: 1; align-self: start; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0 !important; list-style: none; }
 .hero li { margin: 0; padding: 10px 18px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; }
 
 /* 실제 프롬프터 양식(검은 바탕, 흰 글자, 파란 기준선)을 줄인 모습 */
@@ -76,13 +76,13 @@
 }
 @keyframes line-in { from { opacity: 0; transform: translateY(8px); } }
 
-/* 탭 */
+/* 탭: Streamlit 버전마다 태그가 달라 role로 찾는다 */
 [data-testid="stTabs"] { margin-top: 24px; }
-[data-testid="stTabs"] [data-baseweb="tab-list"] { gap: 28px; }
-[data-testid="stTabs"] button[role="tab"] { height: 56px; color: var(--muted); }
-[data-testid="stTabs"] button[role="tab"] p { font-size: 18px; font-weight: 600; }
-[data-testid="stTabs"] button[role="tab"][aria-selected="true"] { color: var(--ink); }
-[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background: var(--ink); height: 3px; }
+[data-testid="stTabs"] [role="tablist"] { gap: 28px; }
+[data-testid="stTabs"] [role="tab"] { height: 56px; color: var(--muted); }
+[data-testid="stTabs"] [role="tab"] p { font-size: 18px; font-weight: 600; }
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] { color: var(--ink); }
+[data-testid="stTabs"] :is([data-baseweb="tab-highlight"], .react-aria-SelectionIndicator) { background: var(--ink) !important; height: 3px !important; }
 
 /* 버튼 */
 .stButton button, .stDownloadButton button { min-height: 48px; padding: 0 22px; border: 0; }
@@ -93,7 +93,7 @@ button[data-testid="stBaseButton-primary"]:hover { background: #003FBA; }
 .stButton button:focus-visible, .stDownloadButton button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 /* 검토 결과 */
-.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; margin: 0; padding: 0; border-top: 2px solid var(--ink); list-style: none; }
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; margin: 0; padding: 0 !important; border-top: 2px solid var(--ink); list-style: none; }
 .results li { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 600; }
 .badge { flex: none; display: inline-block; min-width: 76px; padding: 4px 12px; border-radius: 999px; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.5; }
 .badge.ok { background: var(--blue-soft); color: #0046CC; }
@@ -117,7 +117,7 @@ button[data-testid="stBaseButton-primary"]:hover { background: #003FBA; }
   .hero p { font-size: 16px; }
   .hero li { padding: 8px 14px; font-size: 14px; }
   .prompter { display: none; }
-  [data-testid="stTabs"] [data-baseweb="tab-list"] { gap: 20px; }
-  [data-testid="stTabs"] button[role="tab"] p { font-size: 16px; }
+  [data-testid="stTabs"] [role="tablist"] { gap: 20px; }
+  [data-testid="stTabs"] [role="tab"] p { font-size: 16px; }
   .results { grid-template-columns: minmax(0, 1fr); }
 }
